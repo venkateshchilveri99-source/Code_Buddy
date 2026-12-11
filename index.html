@@ -115,7 +115,9 @@ function buildPrompt(task,b){const {language,level,mode,xl,code='',target,reques
 
 async function ai(task,p={}){const q={language:S.lang,level:S.level,mode:S.mode,xl:S.xl,...p};let sm=null;try{sm=window.claude?await claude.use('sample'):null}catch{}
  if(sm){try{return(await sm(buildPrompt(task,q),{cache:false})).text}catch(e){throw new Error(e.code=='not_granted'?'Permission to use the AI was declined.':e.code=='rate_limited'?'Too many requests. Wait a moment and retry.':(e.message||'AI request failed.'))}}
- let r,d;try{r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,...q})});d=await r.json()}catch{throw new Error('AI is not reachable. Start the server (npm start) or open this inside claude.ai.')}
+ if(location.protocol=='file:')throw new Error('You opened index.html as a file. Start the server with "npm start" and open http://localhost:3000 instead.');
+ let r,d;try{r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,...q})})}catch{throw new Error('Cannot connect to the server. Make sure "npm start" is running and you opened the same address it printed.')}
+ try{d=await r.json()}catch{throw new Error('This address has no AI server (status '+r.status+'). Static hosts like GitHub Pages cannot run it. Use "npm start" locally or deploy the Node server (Render, Railway).')}
  if(!r.ok)throw new Error(d.error||'Request failed');return d.text}
 async function run(b,fn){b.classList.add('ld');b.disabled=true;try{await fn()}catch(e){toast(e.message,1)}finally{b.classList.remove('ld');b.disabled=false}}
 const today=()=>new Date().toISOString().slice(0,10),sk='<div class="sk"><div></div><div style="width:80%"></div><div style="width:92%"></div><div style="width:60%"></div></div>';
