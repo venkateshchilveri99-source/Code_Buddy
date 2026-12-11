@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Code Tutor</title>
+<meta name="claude:search" content="An AI programming tutor with separate pages for explaining code, fixing errors, writing code, converting languages, chat, quizzes, challenges and a progress dashboard. Supports 14 languages and explanations in English, Hindi, Marathi and Telugu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f4f6ff;--ink:#1b2142;--mut:#6a7396;--line:#e4e8f7;--p:#6a4cff;--b:#2f80ff;--g:linear-gradient(135deg,#6a4cff,#2f80ff);--sh:0 10px 30px #3a4ccf14}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 "Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#sb{position:fixed;inset:0 auto 0 0;width:250px;background:#fff;border-right:1px solid var(--line);padding:20px 14px;overflow:auto;z-index:30;transition:transform .25s}
+.brand{font-weight:800;font-size:19px;padding:0 10px 14px;display:flex;gap:10px;align-items:center}.brand i{width:32px;height:32px;border-radius:10px;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal}
+.grp{font-size:12px;font-weight:700;color:var(--mut);margin:16px 10px 4px}
+#sb a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:500;transition:.15s}#sb a:hover{background:var(--bg)}#sb a.on{background:var(--g);color:#fff}
+.wrap{margin-left:250px}
+#top{position:sticky;top:0;z-index:20;background:#ffffffe6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#top .sp{flex:1}#top select{width:auto;padding:7px 10px;font-size:14px}#menu{display:none}
+main{padding:26px 24px 50px;max-width:1200px}
+h1{margin:0;font-size:26px;font-weight:800}.sub{color:var(--mut);margin:2px 0 18px}
+select,input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:2px solid #cfc6ff;border-color:var(--p)}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px}.seg button{border:0;background:none;padding:6px 12px;border-radius:10px;cursor:pointer;font:inherit;color:var(--mut)}.seg button.on{background:#fff;color:var(--p);font-weight:700;box-shadow:0 2px 8px #6a4cff22}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:12px;cursor:pointer;font:inherit;font-weight:600;transition:.2s}.btn:hover{border-color:var(--p)}
+.btn.pr{background:var(--g);color:#fff;border:0;box-shadow:0 6px 16px #6a4cff40}.btn:disabled{opacity:.65;cursor:wait}
+.btn.ld::after{content:"";width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;margin-left:8px;vertical-align:-2px;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.row select{width:auto}
+.view{display:none}.view.on{display:block;animation:in .25s}@keyframes in{from{opacity:0}}
+.hero{background:var(--g);color:#fff;border-radius:24px;padding:30px;margin-bottom:20px;display:flex;gap:20px;justify-content:space-between;align-items:center;flex-wrap:wrap}.hero h1{font-size:30px}.hero p{margin:6px 0 0;opacity:.9}.hero .btn{background:#fff;color:var(--p);border:0}
+.hero .st{display:flex;gap:12px}.hero .st div{background:#ffffff26;border-radius:16px;padding:10px 16px;text-align:center}.hero .st b{display:block;font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tile{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);transition:.2s}.tile:hover{transform:translateY(-3px);border-color:var(--p)}.tile i{font-style:normal;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:#eeeaff;margin-bottom:10px}.tile b{display:block}.tile span{color:var(--mut);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.CodeMirror{height:340px;border-radius:14px;border:1px solid var(--line);font-size:14px}
+.md{overflow:auto}.md pre{background:#f6f8ff;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto}.md code{font-family:Consolas,monospace;font-size:13px}.md :not(pre)>code{background:#eef1ff;padding:1px 6px;border-radius:6px}.md table{border-collapse:collapse}.md td,.md th{border:1px solid var(--line);padding:5px 9px}
+.sk div{height:14px;border-radius:7px;margin:10px 0;background:linear-gradient(90deg,#eef1ff,#ddd8ff,#eef1ff);background-size:200%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.empty{color:var(--mut);text-align:center;padding:36px 10px}
+.chat{display:grid;grid-template-columns:220px 1fr;gap:16px}#msgs{height:52vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.m{max-width:88%;padding:10px 14px;border-radius:16px}.m.u{align-self:flex-end;background:var(--g);color:#fff}.m.a{align-self:flex-start;background:var(--bg)}
+.it{display:flex;gap:6px;padding:7px 10px;border-radius:10px;cursor:pointer;font-size:14px}.it:hover,.it.on{background:var(--bg)}.it span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:16px}.stat b{display:block;font-size:28px;color:var(--p)}
+.prog{height:10px;background:var(--bg);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--g)}
+.days{display:flex;gap:8px;align-items:flex-end;height:90px;margin-top:12px}.days div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.days i{display:block;background:var(--g);border-radius:6px;min-height:4px;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font:inherit}.opt:hover{border-color:var(--p)}.opt.ok{background:#e6f9ee;border-color:#2cb36a}.opt.no{background:#ffecec;border-color:#e45b5b}
+.snip{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.snip span{flex:1}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,90px);background:#1b2142;color:#fff;padding:10px 18px;border-radius:12px;transition:.3s;z-index:99;max-width:90vw}#toast.s{transform:translate(-50%,0)}#toast.e{background:#d93f4f}
+@media(max-width:900px){#sb{transform:translateX(-100%)}#sb.open{transform:none;box-shadow:0 0 40px #0005}.wrap{margin:0}#menu{display:inline-block}#top{padding:10px 14px}main{padding:18px 14px}.two,.chat{grid-template-columns:1fr}.CodeMirror{height:280px}.hero{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.CodeMirror{position:relative;overflow:hidden;background:#fff;font-family:Consolas,monospace;direction:ltr}.CodeMirror-scroll{overflow:auto!important;height:100%;outline:none;position:relative}.CodeMirror-sizer{position:relative}.CodeMirror-vscrollbar,.CodeMirror-hscrollbar,.CodeMirror-scrollbar-filler,.CodeMirror-gutter-filler{display:none}.CodeMirror-gutters{position:absolute;left:0;top:0;min-height:100%;z-index:3;border-right:1px solid #e3e9f7;background:#f7f9ff}.CodeMirror-gutter{display:inline-block;height:100%;vertical-align:top}.CodeMirror-gutter-wrapper{position:absolute;z-index:4}.CodeMirror-gutter-elt{position:absolute;z-index:4}.CodeMirror-lines{cursor:text;min-height:1px;padding:4px 0}.CodeMirror pre.CodeMirror-line{margin:0;padding:0 4px;background:transparent;font:inherit;white-space:pre;position:relative;z-index:2}.CodeMirror-wrap pre.CodeMirror-line{white-space:pre-wrap;word-break:normal;word-wrap:break-word}.CodeMirror-linenumber{padding:0 3px 0 5px;min-width:20px;text-align:right;color:#9aa3c4;white-space:nowrap}.CodeMirror-cursor{border-left:2px solid #6d4aff;position:absolute}.CodeMirror-selected{background:#dcd6ff}.CodeMirror-measure{position:absolute;width:100%;height:0;overflow:hidden;visibility:hidden}.CodeMirror-code{outline:none}.cm-keyword{color:#7a3ff0}.cm-atom,.cm-number{color:#0f8a5f}.cm-def,.cm-variable-2{color:#2f7bff}.cm-variable-3,.cm-type,.cm-builtin{color:#0b7a8a}.cm-comment{color:#8a93b5;font-style:italic}.cm-string,.cm-string-2{color:#c2410c}.cm-meta{color:#666}.cm-tag{color:#16833b}.cm-attribute,.cm-property{color:#2f7bff}.cm-operator{color:#6d4aff}
+</style></head><body>
+<aside id="sb"><div class="brand"><i>◆</i>AI Code Tutor</div><nav id="nav"></nav></aside>
+<div class="wrap">
+<header id="top"><button class="btn" id="menu">☰</button><b id="ptitle"></b><span class="sp"></span>
+ <select id="lang" title="Programming language"></select>
+ <select id="xl" title="Explanation language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option><option value="te">తెలుగు</option></select>
+ <select id="level" title="Level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+ <div class="seg" id="mode"><button data-m="simple">Simple</button><button data-m="detailed">Detailed</button></div></header>
+<main>
+<section class="view" id="v-home"><div class="hero"><div><h1>Learn to code, your way</h1><p>Pick a page from the menu or start with today’s practice.</p><div class="row"><a class="btn" href="#daily" style="text-decoration:none">Start daily practice</a></div></div><div class="st"><div><b id="hs">0</b>day streak</div><div><b id="hx">0</b>XP</div></div></div><div class="cards" id="tiles"></div></section>
+<section class="view" id="v-tool"><h1 id="tt"></h1><p class="sub" id="td"></p>
+ <div id="genrow" class="row" style="margin:0 0 12px"><input id="gen" placeholder="What should the code do? e.g. reverse a string" style="flex:1"></div>
+ <div class="two"><div class="card"><div id="slot"><textarea id="code"></textarea></div>
+  <div class="row"><button class="btn pr" id="go"></button><select id="target"></select><button class="btn" id="copy">Copy</button><button class="btn" id="dl">Download</button><button class="btn" id="sv">Save</button></div></div>
+  <div class="card"><div class="row" style="margin:0 0 10px"><button class="btn" id="ins" style="display:none">Use this code</button><button class="btn" id="pdf">Download explanation</button></div><div id="out" class="md"></div></div></div></section>
+<section class="view" id="v-chat"><h1>AI tutor chat</h1><p class="sub">Ask anything about programming.</p><div class="chat"><div class="card"><button class="btn pr" id="newchat" style="width:100%;margin-bottom:8px">New chat</button><div id="hist"></div></div>
+ <div class="card"><div id="msgs"></div><label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)"><input type="checkbox" id="inc" style="width:auto"> Include my editor code</label><div class="row"><input id="cin" placeholder="Type your question…" style="flex:1"><button class="btn pr" id="send">Send</button></div></div></div></section>
+<section class="view" id="v-prac"><h1 id="pt"></h1><p class="sub" id="pd"></p><div class="card"><div class="row" style="margin:0"><input id="topic" placeholder="Topic (optional), e.g. loops" style="flex:1"><button class="btn pr" id="pgo"></button></div></div><div class="card" style="margin-top:16px"><div id="pout" class="md"></div></div></section>
+<section class="view" id="v-dash"><h1>Your progress</h1><p class="sub">Saved in this browser.</p><div class="stats" id="stats"></div><div class="card"><b id="lv"></b><div class="prog" style="margin:8px 0"><i id="lvb"></i></div><div class="days" id="days"></div></div></section>
+<section class="view" id="v-snips"><h1>Saved snippets</h1><p class="sub">Code you saved from the tool pages.</p><div class="card" id="snips"></div></section>
+</main></div><div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script>["clike/clike","python/python","javascript/javascript","xml/xml","htmlmixed/htmlmixed","css/css","sql/sql","php/php","go/go","ruby/ruby"].forEach(m=>document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/'+m+'.min.js"><\/script>'))</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const L={C:['text/x-csrc','c'],'C++':['text/x-c++src','cpp'],Java:['text/x-java','java'],Python:['text/x-python','py'],JavaScript:['javascript','js'],HTML:['htmlmixed','html'],CSS:['css','css'],SQL:['text/x-sql','sql'],PHP:['application/x-httpd-php','php'],'C#':['text/x-csharp','cs'],Kotlin:['text/x-kotlin','kt'],Dart:['application/dart','dart'],Go:['text/x-go','go'],Ruby:['text/x-ruby','rb']};
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const S=Object.assign({lang:'Python',level:'Beginner',mode:'simple',xl:'en'},ld('s',{}));
+let P=ld('p',{xp:0,acts:0,quiz:[],days:{}}),chats=ld('c',[]),snips=ld('n',[]),cur=null,last='',aiCode='',route='home';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md=t=>DOMPurify.sanitize(marked.parse(t));
+function toast(m,e){const t=$('#toast');t.textContent=m;t.className='s'+(e?' e':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='',3500)}
+const R={home:{v:'home',t:'Home',ic:'🏠'},
+explain:{v:'tool',t:'Explain code',ic:'💡',d:'Paste code and get a clear explanation in your chosen language.',b:'Explain code',task:'explain'},
+fix:{v:'tool',t:'Fix errors',ic:'🛠️',d:'Find mistakes in your code and get the corrected version.',b:'Find & fix errors',task:'fix'},
+generate:{v:'tool',t:'Write code',ic:'✨',d:'Describe what you need and the AI writes and explains it.',b:'Generate code',task:'generate',gen:1},
+convert:{v:'tool',t:'Convert code',ic:'🔁',d:'Translate your code into another programming language.',b:'Convert',task:'convert',conv:1},
+output:{v:'tool',t:'Show output',ic:'▶️',d:'See what your program will print (predicted by the AI).',b:'Show output',task:'output'},
+steps:{v:'tool',t:'Step by step',ic:'👣',d:'Follow how the program runs, one step at a time.',b:'Trace execution',task:'steps'},
+chat:{v:'chat',t:'AI tutor chat',ic:'💬'},
+quiz:{v:'prac',t:'Quiz',ic:'📝',d:'Test yourself with a fresh 5-question AI quiz.',b:'Start quiz'},
+challenge:{v:'prac',t:'Challenge',ic:'🏆',d:'Solve a new programming challenge.',b:'New challenge'},
+daily:{v:'prac',t:'Daily practice',ic:'📅',d:'One challenge a day keeps your streak alive.',b:'Get today’s practice'},
+practice:{v:'prac',t:'Practice questions',ic:'🎯',d:'Get 5 practice questions with hints.',b:'Create questions'},
+progress:{v:'dash',t:'Progress',ic:'📊'},snippets:{v:'snips',t:'Snippets',ic:'📁'}};
+const G=[['',['home']],['Learn',['explain','fix','generate','convert','output','steps']],['Ask',['chat']],['Practice',['quiz','challenge','daily','practice']],['You',['progress','snippets']]];
+$('#nav').innerHTML=G.map(([g,l])=>(g?`<div class="grp">${g}</div>`:'')+l.map(k=>`<a href="#${k}" data-r="${k}"><span>${R[k].ic}</span>${R[k].t}</a>`).join('')).join('');
+$('#tiles').innerHTML=Object.keys(R).filter(k=>k!='home'&&k!='progress'&&k!='snippets').map(k=>`<a class="tile" href="#${k}"><i>${R[k].ic}</i><b>${R[k].t}</b><span>${R[k].d||'Ask questions and learn by chatting.'}</span></a>`).join('');
+Object.keys(L).forEach(k=>{$('#lang').add(new Option(k,k));$('#target').add(new Option('To '+k,k))});
+const ed=CodeMirror.fromTextArea($('#code'),{lineNumbers:true,tabSize:4,indentUnit:4,lineWrapping:true});
+ed.setValue(ld('code','print("Hello, world!")'));ed.on('change',()=>sv('code',ed.getValue()));
+function applyS(){sv('s',S);$('#lang').value=S.lang;$('#level').value=S.level;$('#xl').value=S.xl;$$('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m==S.mode));ed.setOption('mode',L[S.lang][0])}
+$('#lang').onchange=e=>{S.lang=e.target.value;applyS()};$('#level').onchange=e=>{S.level=e.target.value;applyS()};$('#xl').onchange=e=>{S.xl=e.target.value;applyS()};
+$$('#mode button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;applyS()});applyS();
+$('#menu').onclick=()=>$('#sb').classList.toggle('open');
+const XLN={en:'English',hi:'Hindi (Devanagari script)',mr:'Marathi (Devanagari script)',te:'Telugu (Telugu script)'};
+const MODEP={simple:'SIMPLE MODE: beginner-friendly words. Explain EVERY line of code one by one, give easy real-life examples, and define every difficult term in plain language.',detailed:'DETAILED MODE: explain the complete logic, syntax and keywords, how the program executes, memory/concepts where relevant, and time & space complexity when applicable.'};
+const JQ='Respond with ONLY valid JSON, no markdown fences, no extra text.';
+function buildPrompt(task,b){const {language,level,mode,xl,code='',target,request='',topic='',seed='',history=[],message=''}=b;
+ const sys=`You are an expert, patient programming tutor.\nProgramming language: ${language}. Learner level: ${level}.\nWrite ALL explanations in ${XLN[xl]}. Code, identifiers, keywords and code blocks stay in their original programming language; only prose is translated.\n${MODEP[mode]}\nUse Markdown. Put code in fenced blocks with the language tag.\n\n`;
+ const c='```\n'+code+'\n```';
+ const T={explain:`Explain this ${language} code:\n${c}`,fix:`Find every syntax, logic and runtime error in this ${language} code. List each error (with line) and why it happens, then give the FULL corrected code in ONE fenced block at the end.\n${c}`,generate:`Write ${language} code for: ${request}\nGive one complete fenced code block with helpful comments, then explain it.`,convert:`Convert this ${language} code to ${target}. Give the full converted code in ONE fenced block, then list key differences.\n${c}`,output:`Predict the exact output of this ${language} code (you cannot execute it, so reason carefully). Show the output in a block, state any assumptions, and mention if it would fail to compile/run.\n${c}`,steps:`Explain the step-by-step execution of this ${language} code, tracing variable values at each step (use a table where helpful).\n${c}`,practice:`Create 5 practice questions on ${topic||language} for a ${level} learner in ${language}, increasing in difficulty, each with a hint. Do not give answers.`,quiz:`${JQ} Create a 5-question multiple-choice quiz on ${topic||language} (${language}, ${level}). Schema: {"questions":[{"q":"","options":["","","",""],"answer":0,"explanation":""}]} where answer is the index of the correct option.`,challenge:`${JQ} Create one programming challenge in ${language} for a ${level} learner${topic?' about '+topic:''}. Variation seed: ${seed}. Schema: {"title":"","problem":"","examples":"","hint":"","solution":"full solution code"}`};
+ if(task!='chat')return sys+T[task];
+ const m=history.slice(-10).map(x=>({role:x.role=='assistant'?'assistant':'user',content:String(x.content)}));
+ m.push({role:'user',content:message+(code.trim()?`\n\nMy current ${language} code:\n${c}`:'')});m[0].content=sys+m[0].content;return m}
+
+async function ai(task,p={}){const q={language:S.lang,level:S.level,mode:S.mode,xl:S.xl,...p};let sm=null;try{sm=window.claude?await claude.use('sample'):null}catch{}
+ if(sm){try{return(await sm(buildPrompt(task,q),{cache:false})).text}catch(e){throw new Error(e.code=='not_granted'?'Permission to use the AI was declined.':e.code=='rate_limited'?'Too many requests. Wait a moment and retry.':(e.message||'AI request failed.'))}}
+ let r,d;try{r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task,...q})});d=await r.json()}catch{throw new Error('AI is not reachable. Start the server (npm start) or open this inside claude.ai.')}
+ if(!r.ok)throw new Error(d.error||'Request failed');return d.text}
+async function run(b,fn){b.classList.add('ld');b.disabled=true;try{await fn()}catch(e){toast(e.message,1)}finally{b.classList.remove('ld');b.disabled=false}}
+const today=()=>new Date().toISOString().slice(0,10),sk='<div class="sk"><div></div><div style="width:80%"></div><div style="width:92%"></div><div style="width:60%"></div></div>';
+function streak(){let n=0,d=new Date();if(!P.days[today()])d.setDate(d.getDate()-1);while(P.days[d.toISOString().slice(0,10)]){n++;d.setDate(d.getDate()-1)}return n}
+function xp(n){P.xp+=n;P.acts++;P.days[today()]=(P.days[today()]||0)+1;sv('p',P)}
+// Router
+function nav(){route=(location.hash||'#home').slice(1);const c=R[route]||(route='home',R.home);$$('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+c.v));$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r==route));$('#ptitle').textContent=c.t;$('#sb').classList.remove('open');scrollTo(0,0);
+ if(c.v=='home'){$('#hs').textContent=streak();$('#hx').textContent=P.xp}
+ if(c.v=='tool'){$('#tt').textContent=c.t;$('#td').textContent=c.d;$('#go').textContent=c.b;$('#genrow').style.display=c.gen?'flex':'none';$('#target').style.display=c.conv?'':'none';$('#out').innerHTML='<div class="empty">Your result will appear here.</div>';$('#ins').style.display='none';last='';ed.refresh()}
+ if(c.v=='chat'){hist();drawChat()}
+ if(c.v=='prac'){$('#pt').textContent=c.t;$('#pd').textContent=c.d;$('#pgo').textContent=c.b;$('#pout').innerHTML='<div class="empty">Press the button to begin.</div>'}
+ if(c.v=='dash')dash();if(c.v=='snips')drawSnips()}
+addEventListener('hashchange',nav);
+// Tool pages
+$('#go').onclick=e=>run(e.target,async()=>{const t=R[route].task,code=ed.getValue();
+ if(t!='generate'&&!code.trim())throw new Error('Write some code in the editor first.');
+ if(t=='generate'&&!$('#gen').value.trim())throw new Error('Describe the code you want first.');
+ if(t=='convert'&&$('#target').value==S.lang)throw new Error('Choose a different target language.');
+ $('#out').innerHTML=sk;$('#ins').style.display='none';
+ try{last=await ai(t,{code,target:$('#target').value,request:$('#gen').value})}catch(x){$('#out').innerHTML='<div class="empty">⚠️ '+esc(x.message)+'</div>';throw x}
+ $('#out').innerHTML=md(last);xp(5);
+ if(['fix','generate','convert'].includes(t)){const m=[...last.matchAll(/```[^\n]*\n([\s\S]*?)```/g)];if(m.length){aiCode=(t=='generate'?m[0]:m[m.length-1])[1];$('#ins').style.display=''}}});
+$('#ins').onclick=()=>{if(route=='convert'){S.lang=$('#target').value;applyS()}ed.setValue(aiCode.trimEnd());toast('Code added to the editor')};
+async function dlf(name,text){try{const d=window.claude?await claude.use('downloads'):null;if(d){await d.save({filename:name,data:new Blob([text])});return toast('Saved '+name)}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download=name;a.click();URL.revokeObjectURL(a.href)}catch{toast('Download was blocked',1)}}
+$('#copy').onclick=()=>navigator.clipboard.writeText(ed.getValue()).then(()=>toast('Code copied'),()=>toast('Copy was blocked by the browser',1));
+$('#dl').onclick=()=>dlf('code.'+L[S.lang][1],ed.getValue());
+$('#sv').onclick=()=>{if(!ed.getValue().trim())return toast('Nothing to save',1);snips.unshift({id:Date.now(),name:S.lang+' · '+new Date().toLocaleString(),lang:S.lang,code:ed.getValue()});sv('n',snips);toast('Saved to Snippets')};
+$('#pdf').onclick=()=>{if(!last)return toast('Create an explanation first',1);dlf('explanation.html','<!doctype html><meta charset=utf-8><title>Explanation</title><body style="font:14px/1.6 sans-serif;max-width:760px;margin:30px auto"><h2>AI Code Tutor – '+esc(S.lang)+'</h2>'+md(last)+'<style>pre{background:#f4f4fa;padding:10px;white-space:pre-wrap}</style>');toast('Open the file, then Print → Save as PDF')};
+// Chat
+const cc=()=>chats.find(c=>c.id==cur);
+$('#newchat').onclick=()=>{cur=null;hist();drawChat()};
+function hist(){$('#hist').innerHTML=chats.length?chats.map(c=>`<div class="it ${c.id==cur?'on':''}" data-id="${c.id}"><span>${esc(c.title)}</span><button class="x" data-d="${c.id}">×</button></div>`).join(''):'<div class="empty" style="padding:10px">No chats yet</div>';
+ $$('#hist .it').forEach(e=>e.onclick=ev=>{if(ev.target.dataset.d){chats=chats.filter(c=>c.id!=ev.target.dataset.d);sv('c',chats);if(cur==ev.target.dataset.d)cur=null}else cur=+e.dataset.id;hist();drawChat()})}
+function drawChat(){const c=cc();$('#msgs').innerHTML=c?c.m.map(m=>`<div class="m ${m.role=='user'?'u':'a md'}">${m.role=='user'?esc(m.content):md(m.content)}</div>`).join(''):'<div class="empty">Ask your first question, for example “What is a pointer?”</div>';$('#msgs').scrollTop=1e9}
+async function send(){const t=$('#cin').value.trim();if(!t)return;let c=cc();if(!c){c={id:Date.now(),title:t.slice(0,40),m:[]};chats.unshift(c);cur=c.id}
+ const hs=c.m.slice();c.m.push({role:'user',content:t});$('#cin').value='';drawChat();hist();$('#msgs').insertAdjacentHTML('beforeend','<div class="m a">'+sk+'</div>');$('#msgs').scrollTop=1e9;
+ await run($('#send'),async()=>{try{c.m.push({role:'assistant',content:await ai('chat',{message:t,history:hs,code:$('#inc').checked?ed.getValue():''})});xp(3)}catch(e){c.m.pop();$('#cin').value=t;throw e}finally{sv('c',chats);drawChat()}})}
+$('#send').onclick=send;$('#cin').onkeydown=e=>{if(e.key=='Enter')send()};
+// Practice
+const jx=t=>{try{return JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch{throw new Error('The AI returned an unreadable answer. Please try again.')}};
+$('#pgo').onclick=e=>run(e.target,async()=>{const tp=$('#topic').value,o=$('#pout');o.innerHTML=sk;try{
+ if(route=='practice'){o.innerHTML=md(await ai('practice',{topic:tp}));xp(5)}
+ else if(route=='quiz')quiz(jx(await ai('quiz',{topic:tp})).questions);
+ else chal(jx(await ai('challenge',{topic:tp,seed:route=='daily'?'daily-'+today()+'-'+S.lang:Math.random().toString(36).slice(2)})))}
+ catch(x){o.innerHTML='<div class="empty">⚠️ '+esc(x.message)+'</div>';throw x}});
+function chal(c){$('#pout').innerHTML=`<h3>${esc(c.title)}</h3>${md(c.problem+'\n\n**Examples**\n\n'+c.examples)}<div class="row"><button class="btn" id="h">Show hint</button><button class="btn" id="so">Show solution</button><button class="btn pr" id="try">Solve in editor</button></div><div id="rv" style="margin-top:10px"></div>`;
+ $('#h').onclick=()=>$('#rv').innerHTML=md('💡 '+c.hint);$('#so').onclick=()=>$('#rv').innerHTML=md('```\n'+c.solution+'\n```');$('#try').onclick=()=>{ed.setValue('// '+c.title+'\n');location.hash='#explain'};xp(5)}
+function quiz(q){let i=0,sc=0;const draw=()=>{if(i>=q.length){P.quiz.push({s:sc,t:q.length});xp(10+sc*5);$('#pout').innerHTML=`<h3>Score: ${sc}/${q.length}</h3><p>${sc==q.length?'Perfect!':'Good effort. Try another quiz.'}</p>`;return}
+ const x=q[i];$('#pout').innerHTML=`<b>Question ${i+1} of ${q.length}</b>${md(x.q)}`+x.options.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')+'<div id="ex"></div>';
+ $$('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;$$('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.k==x.answer)o.classList.add('ok')});if(k==x.answer)sc++;else b.classList.add('no');
+  $('#ex').innerHTML=md(x.explanation||'')+'<button class="btn pr" id="nx">'+(i+1<q.length?'Next question':'See score')+'</button>';$('#nx').onclick=()=>{i++;draw()}})};draw()}
+// Progress & snippets
+function dash(){const tot=P.quiz.reduce((a,x)=>a+x.t,0),qa=tot?Math.round(P.quiz.reduce((a,x)=>a+x.s,0)/tot*100)+'%':'–';
+ $('#stats').innerHTML=[['XP',P.xp],['Streak',streak()+' days'],['AI actions',P.acts],['Quiz accuracy',qa],['Snippets',snips.length]].map(([a,b])=>`<div class="card stat"><b>${b}</b>${a}</div>`).join('');
+ $('#lv').textContent='Level '+(Math.floor(P.xp/100)+1)+' · '+(P.xp%100)+'/100 XP to next level';$('#lvb').style.width=P.xp%100+'%';
+ const ds=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return[d.toISOString().slice(0,10),d.toLocaleDateString(undefined,{weekday:'short'})]}),mx=Math.max(1,...ds.map(d=>P.days[d[0]]||0));
+ $('#days').innerHTML=ds.map(d=>`<div><i style="height:${(P.days[d[0]]||0)/mx*60}px"></i>${d[1]}</div>`).join('')}
+function drawSnips(){$('#snips').innerHTML=snips.length?snips.map(s=>`<div class="snip"><span><b>${esc(s.name)}</b></span><button class="btn" data-o="${s.id}">Open</button><button class="btn" data-g="${s.id}">Download</button><button class="btn" data-x="${s.id}">Delete</button></div>`).join(''):'<div class="empty">No snippets yet. Press Save on any tool page.</div>';
+ $$('[data-o]').forEach(b=>b.onclick=()=>{const s=snips.find(x=>x.id==b.dataset.o);S.lang=s.lang;applyS();ed.setValue(s.code);location.hash='#explain'});
+ $$('[data-g]').forEach(b=>b.onclick=()=>{const s=snips.find(x=>x.id==b.dataset.g);dlf('snippet.'+L[s.lang][1],s.code)});
+ $$('[data-x]').forEach(b=>b.onclick=()=>{snips=snips.filter(x=>x.id!=b.dataset.x);sv('n',snips);drawSnips()})}
+nav();
+</script></body></html>
